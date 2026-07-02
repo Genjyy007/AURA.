@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Studio | Moda Sustentável Urbana</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="top-bar">
+        <p><i class="fa-solid fa-truck-fast"></i> FRETE GRÁTIS para todo o Brasil acima de R$199 | Troca Fácil de 7 dias</p>
+    </div>
+
+    <header class="navbar">
+        <div class="logo">AURA<span>.</span></div>
+        <nav class="nav-links">
+            <a href="#catalogo">Lançamentos</a>
+            <a href="#sobre">A Marca</a>
+            <a href="#faq">Dúvidas</a>
+        </nav>
+        <div class="nav-icons">
+            <i class="fa-regular fa-user"></i>
+            <div class="cart-icon" onclick="toggleCart()">
+                <i class="fa-solid fa-bag-shopping"></i>
+                <span id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-header">
+            <h2>Sua Sacola</h2>
+            <button onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <p class="empty-cart">Sua sacola está vazia.</p>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Subtotal</span>
+                <strong id="cartTotal">R$ 0,00</strong>
+            </div>
+            <p class="cart-note">Frete grátis liberado a partir de R$ 199,00!</p>
+            <button class="btn-checkout">Finalizar Compra</button>
+        </div>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <span class="badge">Nova Coleção Outono/Inverno</span>
+            <h1>Praticidade e elegância que respeitam o amanhã.</h1>
+            <p>Peças atemporais, preço de fábrica e tecidos ecológicos. Pensado para a rotina da mulher moderna que não abre mão da sofisticação.</p>
+            <a href="#catalogo" class="btn-primary">Ver Coleção Completa</a>
+        </div>
+    </section>
+
+    <section class="benefits">
+        <div class="benefit-card">
+            <i class="fa-solid fa-credit-card"></i>
+            <h3>Até 6x Sem Juros</h3>
+            <p>Parcele suas compras ou ganhe 5% OFF pagando no Pix.</p>
+        </div>
+        <div class="benefit-card">
+            <i class="fa-solid fa-box-open"></i>
+            <h3>Troca Fácil e Grátis</h3>
+            <p>O tamanho não deu certo? A primeira troca em até 7 dias é por nossa conta.</p>
+        </div>
+        <div class="benefit-card">
+            <i class="fa-solid fa-leaf"></i>
+            <h3>Direto da Fábrica</h3>
+            <p>Qualidade premium e moda sustentável sem pagar o dobro por isso.</p>
+        </div>
+    </section>
+
+    <section id="sobre" class="about-section">
+        <div class="about-image">
+            <img src="Aura.webp" alt="Mulher vestindo Aura Studio">
+        </div>
+        <div class="about-text">
+            <h2>Feito para a sua rotina.</h2>
+            <p>Sabemos que o seu dia é corrido. Entre o trabalho, a família e os momentos de lazer, você precisa de roupas que acompanhem o seu ritmo, sem perder a elegância e o conforto.</p>
+            <p>A <strong>Aura Studio</strong> nasceu para descomplicar seu guarda-roupa com peças versáteis, de alta durabilidade e produção ética. Você bem vestida, o planeta agradece.</p>
+        </div>
+    </section>
+
+    <section id="catalogo" class="catalog">
+        <h2 class="section-title">Mais Desejados da Semana</h2>
+        <div class="product-grid">
+            
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1618244972963-dbee1a7edc95?w=600" alt="Blusa Essencial">
+                    <span class="tag-discount">Mais Vendido</span>
+                </div>
+                <div class="product-info">
+                    <h3>Blusa Essencial Minimalista</h3>
+                    <p class="price">R$ 119,90</p>
+                    <button class="btn-buy" onclick="addToCart('Blusa Essencial', 119.90, 'https://images.unsplash.com/photo-1618244972963-dbee1a7edc95?w=200')">Adicionar à Sacola</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=600" alt="Calça Alfaiataria">
+                </div>
+                <div class="product-info">
+                    <h3>Calça Alfaiataria Confort</h3>
+                    <p class="price">R$ 229,90</p>
+                    <button class="btn-buy" onclick="addToCart('Calça Alfaiataria', 229.90, 'https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=200')">Adicionar à Sacola</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?w=600" alt="Jaqueta Estruturada">
+                </div>
+                <div class="product-info">
+                    <h3>Jaqueta Estruturada Eco</h3>
+                    <p class="price">R$ 289,90</p>
+                    <button class="btn-buy" onclick="addToCart('Jaqueta Estruturada', 289.90, 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=200')">Adicionar à Sacola</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="testimonials">
+        <h2 class="section-title">Quem usa, ama.</h2>
+        <div class="testimonial-grid">
+            <div class="review">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>"A qualidade do tecido é surreal. Comprei a calça de alfaiataria para trabalhar e parece que estou de pijama de tão confortável. O frete grátis salvou!"</p>
+                <strong>- Mariana S. (São Paulo, SP)</strong>
+            </div>
+            <div class="review">
+                <div class="stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                <p>"Tive que trocar o tamanho da minha jaqueta e o processo foi muito rápido e sem burocracia nenhuma. Atendimento nota 10."</p>
+                <strong>- Camila R. (Belo Horizonte, MG)</strong>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="faq-section">
+        <h2 class="section-title">Dúvidas Frequentes</h2>
+        <div class="accordion">
+            <div class="accordion-item">
+                <button class="accordion-header">Qual o prazo de entrega?</button>
+                <div class="accordion-content"><p>Enviamos para todo o Brasil. O prazo varia conforme o seu CEP, mas oferecemos Frete Grátis nas compras acima de R$199.</p></div>
+            </div>
+            <div class="accordion-item">
+                <button class="accordion-header">Como funciona a troca de 7 dias?</button>
+                <div class="accordion-content"><p>Se a peça não servir, você tem 7 dias corridos após o recebimento para solicitar a primeira troca de forma totalmente gratuita pelo nosso WhatsApp.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="newsletter">
+        <h2>Faça parte do Clube Aura</h2>
+        <p>Receba lançamentos exclusivos e 10% OFF na sua primeira compra.</p>
+        <form class="news-form" onsubmit="event.preventDefault(); alert('Inscrito com sucesso!');">
+            <input type="email" placeholder="Digite seu melhor e-mail" required>
+            <button type="submit" class="btn-primary">Quero meu desconto</button>
+        </form>
+    </section>
+
+    <div class="chat-widget" id="chatWidget">
+        <div class="chat-header" id="chatHeader">
+            <div class="chat-status"></div>
+            <span>Atendimento Aura (Online)</span>
+            <i class="fa-solid fa-chevron-up" id="chatToggleIcon"></i>
+        </div>
+        <div class="chat-body" id="chatBody">
+            <div class="chat-message bot">Olá! Sou a assistente virtual da Aura. Em que posso te ajudar hoje?</div>
+            <div class="chat-options">
+                <button onclick="askBot('pagamento')">Pagamento e Parcelamento</button>
+                <button onclick="askBot('frete')">Frete e Prazos</button>
+                <button onclick="askBot('troca')">Trocas e Devoluções</button>
+                <button onclick="askBot('humano')">Falar no WhatsApp</button>
+            </div>
+            <div id="chatResponse" class="chat-message bot response hidden"></div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-col">
+                <h3 class="logo">AURA<span>.</span></h3>
+                <p>Estilo com propósito para a mulher contemporânea.</p>
+            </div>
+            <div class="footer-col">
+                <h3>Links Úteis</h3>
+                <a href="#">Rastrear Pedido</a>
+                <a href="#">Política de Trocas</a>
+                <a href="#">Termos de Serviço</a>
+            </div>
+            <div class="footer-col">
+                <h3>Atendimento</h3>
+                <p><i class="fa-brands fa-whatsapp"></i> (11) 99999-9999</p>
+                <p><i class="fa-regular fa-envelope"></i> ola@aurastudio.com.br</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#"><i class="fa-brands fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2026 Aura Studio. Todos os direitos reservados. CNPJ: 00.000.000/0001-00</p>
+            <div class="payment-icons">
+                <i class="fa-brands fa-cc-visa"></i>
+                <i class="fa-brands fa-cc-mastercard"></i>
+                <i class="fa-brands fa-pix"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
